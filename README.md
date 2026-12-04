@@ -15,7 +15,7 @@ rebuild only when something really changed.
 flutter pub add collection_notifiers flutter_hooks material_ui
 ```
 
-```dart
+```dart @example /test/doc/readme_quick_start.dart#quick-start
 import 'package:collection_notifiers/collection_notifiers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';

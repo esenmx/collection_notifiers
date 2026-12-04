@@ -64,7 +64,7 @@ dependency changes, or re-key the host widget.
 If the notifier is owned upstream (Riverpod, parent widget), subscribe without
 recreating it:
 
-```dart
+```dart @example /test/doc/widgets.dart#use-listenable
 class const TodoCount(final ListNotifier<String> todos, {super.key})
     extends HookWidget {
   @override
@@ -80,14 +80,13 @@ class const TodoCount(final ListNotifier<String> todos, {super.key})
 Without `flutter_hooks` widgets, fall back to `ValueListenableBuilder` — the
 notifier exposes itself as the value:
 
-```dart
+```dart @example /test/doc/widgets.dart#value-listenable-builder
 final todos = ListNotifier<String>(['buy milk']);
 
 ValueListenableBuilder<List<String>>(
   valueListenable: todos,
-  builder: (context, items, _) => Column(
-    children: [for (final t in items) Text(t)],
-  ),
+  builder: (context, items, _) =>
+      Column(children: [for (final t in items) Text(t)]),
 );
 ```
 
@@ -99,7 +98,7 @@ creates.
 
 Riverpod 3 moved `ChangeNotifierProvider` to `legacy.dart`.
 
-```dart
+```dart @example /test/doc/widgets_riverpod.dart#riverpod
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 

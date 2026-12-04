@@ -4,7 +4,7 @@
 
 ### Multi-select with `SetNotifier`
 
-```dart
+```dart @example /test/doc/recipes.dart#multi-select
 final selected = useSetNotifier<int>();
 
 ListView(
@@ -23,7 +23,7 @@ ListView(
 
 ### Settings with `MapNotifier`
 
-```dart
+```dart @example /test/doc/recipes.dart#settings
 final settings = useMapNotifier<String, Object>({
   'darkMode': false,
   'fontSize': 14,
@@ -41,7 +41,7 @@ settings['fontSize'] = 14; // silent — already 14
 `move` takes the final index that `ReorderableListView.onReorderItem` passes, so
 it plugs in directly; `sort` is silent when the list is already sorted.
 
-```dart
+```dart @example /test/doc/recipes.dart#sortable-list
 class Todo {
   const new(this.title, {this.priority = 0});
 
@@ -83,7 +83,7 @@ class const TodoBoard({super.key}) extends HookWidget {
 `batch` runs several synchronous mutations with one notification; `assignAll`
 replaces the contents with one notification, silent when equal.
 
-```dart
+```dart @example /test/doc/recipes.dart#batch
 final cart = useListNotifier<String>();
 
 // In an event handler:
@@ -112,7 +112,7 @@ cart.assignAll(['apples', 'pears']);
 
 **Breaking:** `SetNotifier.invert(e)` return value:
 
-```dart
+```dart @example /test/doc/recipes.dart#invert
 final selected = SetNotifier<int>();
 // v1.x — returned whichever of add()/remove() ran
 // v2.x — true if element was added, false if removed

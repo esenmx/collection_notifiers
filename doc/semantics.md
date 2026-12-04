@@ -5,7 +5,7 @@
 Mutating methods call `notifyListeners()` only when the underlying collection
 actually changes.
 
-```dart
+```dart @example /test/doc/semantics.dart#semantics
 final todos = ListNotifier<String>(['buy milk'])
   ..add('walk dog')   // notifies — new element
   ..[0] = 'buy milk'  // silent — same value

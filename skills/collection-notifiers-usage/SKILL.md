@@ -16,7 +16,7 @@ metadata: {version: "1"}
 
 Each hook creates the notifier, disposes on unmount, and rebuilds the host on real changes.
 
-```dart
+```dart @example /test/doc/skill.dart#hooks
 class const FilterChips({required final List<String> tags, super.key})
     extends HookWidget {
   @override
