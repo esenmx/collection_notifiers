@@ -18,7 +18,7 @@
    ```
 
    CI also runs `pana`, analyze and test after `flutter pub downgrade`, and the
-   tests on the Flutter 3.47.0 floor and the beta channel.
+   tests on the Flutter 3.50.0 floor and the beta channel.
 
 <!-- rules: start (generated, do not edit) -->
 
