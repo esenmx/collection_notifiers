@@ -27,6 +27,26 @@ void main() {
       check(n.dispose).throws<AssertionError>();
     });
 
+    test('a dispose() that fails in debug leaves the notifier as it was', () {
+      final later = VoidListener();
+      var thrown = false;
+      final n = ListNotifier<int>()
+        ..addListener(() {
+          if (thrown) return;
+          thrown = true;
+          throw StateError('from a listener');
+        })
+        ..addListener(later.call);
+
+      check(() => n.add(1)).throws<StateError>();
+      check(n.dispose).throws<AssertionError>();
+
+      n.add(2);
+      check(n).deepEquals([1, 2]);
+      later.called(1);
+      check(n.dispose).throws<AssertionError>();
+    });
+
     test('dispose() from a listener throws StateError out of the mutation', () {
       final later = VoidListener();
       final n = ListNotifier<int>();

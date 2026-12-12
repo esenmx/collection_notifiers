@@ -47,7 +47,8 @@ In every build mode:
   `ChangeNotifier` reports it through `FlutterError.onError` and the mutation
   that notified returns normally. Without one (a plain `test()`, code before
   `runApp`), it propagates out of the mutation, the remaining listeners are
-  skipped, and in debug builds a later `dispose()` throws `AssertionError`.
+  skipped, and in debug builds a later `dispose()` throws `AssertionError` and
+  leaves the notifier as it was.
 - `batch` with an `async` closure or a tear-off typed to return a `Future`
   throws `ArgumentError` without running it — changes made after an `await`
   can't be coalesced.

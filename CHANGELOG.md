@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Without a Flutter binding, a debug `dispose()` that throws `AssertionError`
+  after a listener error no longer leaves the notifier half-disposed (refusing
+  every call while its listeners stay attached); it leaves the notifier as it
+  was.
+
 ## 4.0.3 - 2026-12-12
 
 ### Changed

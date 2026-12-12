@@ -92,15 +92,17 @@ mixin _NotifierMixin on ChangeNotifier {
   /// mutation that notified returns normally. Without one (a plain `test()`,
   /// code before `runApp`), it propagates out of the mutation, the remaining
   /// listeners are skipped, and in debug builds a later [dispose] throws an
-  /// [AssertionError].
+  /// [AssertionError] and leaves the notifier as it was.
   @override
   void dispose() {
     _checkNotDisposed();
     if (_notificationDepth > 0) {
       throw StateError('$runtimeType disposed during a notification');
     }
+    // Marked only once super.dispose() succeeds: a debug dispose() that
+    // fails leaves the notifier as it was.
+    super.dispose();
     _disposed = true;
     _batchDirty = false;
-    super.dispose();
   }
 }
