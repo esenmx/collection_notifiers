@@ -13,11 +13,8 @@ part of '../../collection_notifiers.dart';
 /// See also: [SetNotifier], the underlying reactive set.
 ///
 /// ```dart
-/// class FilterChips extends HookWidget {
-///   const FilterChips({super.key, required this.tags});
-///
-///   final List<String> tags;
-///
+/// class const FilterChips({required final List<String> tags, super.key})
+///     extends HookWidget {
 ///   @override
 ///   Widget build(BuildContext context) {
 ///     final selected = useSetNotifier<String>();

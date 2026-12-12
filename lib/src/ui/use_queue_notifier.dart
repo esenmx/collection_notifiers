@@ -13,9 +13,7 @@ part of '../../collection_notifiers.dart';
 /// See also: [QueueNotifier], the underlying reactive queue.
 ///
 /// ```dart
-/// class JobQueueView extends HookWidget {
-///   const JobQueueView({super.key});
-///
+/// class const JobQueueView({super.key}) extends HookWidget {
 ///   @override
 ///   Widget build(BuildContext context) {
 ///     final jobs = useQueueNotifier<String>();

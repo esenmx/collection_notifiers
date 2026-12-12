@@ -13,9 +13,7 @@ part of '../../collection_notifiers.dart';
 /// See also: [MapNotifier], the underlying reactive map.
 ///
 /// ```dart
-/// class SettingsPage extends HookWidget {
-///   const SettingsPage({super.key});
-///
+/// class const SettingsPage({super.key}) extends HookWidget {
 ///   @override
 ///   Widget build(BuildContext context) {
 ///     final settings = useMapNotifier<String, bool>({'darkMode': false});

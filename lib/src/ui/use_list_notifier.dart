@@ -13,9 +13,7 @@ part of '../../collection_notifiers.dart';
 /// See also: [ListNotifier], the underlying reactive list.
 ///
 /// ```dart
-/// class TodoList extends HookWidget {
-///   const TodoList({super.key});
-///
+/// class const TodoList({super.key}) extends HookWidget {
 ///   @override
 ///   Widget build(BuildContext context) {
 ///     final todos = useListNotifier<String>(['Buy milk']);

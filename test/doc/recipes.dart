@@ -43,12 +43,7 @@ class const _Settings() extends HookWidget {
 }
 
 // #region sortable-list
-class Todo {
-  const new(this.title, {this.priority = 0});
-
-  final String title;
-  final int priority;
-}
+class const Todo(final String title, {final int priority = 0});
 
 class const TodoBoard({super.key}) extends HookWidget {
   @override

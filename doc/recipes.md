@@ -42,12 +42,7 @@ settings['fontSize'] = 14; // silent — already 14
 it plugs in directly; `sort` is silent when the list is already sorted.
 
 ```dart @example /test/doc/recipes.dart#sortable-list
-class Todo {
-  const new(this.title, {this.priority = 0});
-
-  final String title;
-  final int priority;
-}
+class const Todo(final String title, {final int priority = 0});
 
 class const TodoBoard({super.key}) extends HookWidget {
   @override

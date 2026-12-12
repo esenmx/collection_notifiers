@@ -24,9 +24,7 @@
 /// - [useQueueNotifier]
 ///
 /// ```dart
-/// class Items extends HookWidget {
-///   const Items({super.key});
-///
+/// class const Items({super.key}) extends HookWidget {
 ///   @override
 ///   Widget build(BuildContext context) {
 ///     final items = useListNotifier<String>(['a', 'b', 'c']);

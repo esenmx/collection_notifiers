@@ -7,6 +7,8 @@
 - The notifiers take `ChangeNotifier`, `ValueListenable` and `VoidCallback`
   straight from `package:listen` (`listen: ^1.0.1`), the pure-Dart package
   Flutter 3.50 re-exports them from; the types are the same.
+- The code samples in the API docs and `doc/recipes.md` declare their classes
+  with primary constructors, as the README and the agent skill already do.
 
 ### Fixed
 
