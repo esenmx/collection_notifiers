@@ -70,14 +70,10 @@ import 'dart:collection';
 import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
-import 'package:flutter/foundation.dart'
-    show
-        ChangeNotifier,
-        ValueListenable,
-        VoidCallback,
-        kFlutterMemoryAllocationsEnabled;
 import 'package:flutter/widgets.dart' show BuildContext, ValueListenableBuilder;
 import 'package:flutter_hooks/flutter_hooks.dart' show Hook, HookState, use;
+import 'package:listen/listen.dart'
+    show ChangeNotifier, ValueListenable, VoidCallback;
 
 part 'src/notifier_mixin.dart';
 part 'src/list_notifier.dart';

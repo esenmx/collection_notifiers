@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- The notifiers take `ChangeNotifier`, `ValueListenable` and `VoidCallback`
+  straight from `package:listen` (`listen: ^1.0.1`), the pure-Dart package
+  Flutter 3.50 re-exports them from; the types are the same.
+
 ### Fixed
 
 - Without a Flutter binding, a debug `dispose()` that throws `AssertionError`

@@ -39,9 +39,7 @@ final class ListNotifier<E>([Iterable<E> base = const []])
   /// change. Use `freezed` / `equatable` or otherwise immutable element
   /// types for reliable smart-notification.
   this : super(List<E>.of(base)) {
-    if (kFlutterMemoryAllocationsEnabled) {
-      ChangeNotifier.maybeDispatchObjectCreation(this);
-    }
+    ChangeNotifier.maybeDispatchObjectCreation(this);
   }
 
   /// Returns this list as the listenable value.

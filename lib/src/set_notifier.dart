@@ -41,9 +41,7 @@ final class SetNotifier<E>([Iterable<E> base = const []])
   /// `freezed` / `equatable` or otherwise immutable element types for
   /// reliable smart-notification.
   this : super(Set<E>.of(base)) {
-    if (kFlutterMemoryAllocationsEnabled) {
-      ChangeNotifier.maybeDispatchObjectCreation(this);
-    }
+    ChangeNotifier.maybeDispatchObjectCreation(this);
   }
 
   /// Returns this set as the listenable value.

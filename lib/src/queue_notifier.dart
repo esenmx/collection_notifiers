@@ -34,9 +34,7 @@ final class QueueNotifier<E>([Iterable<E> base = const []])
   /// elements with `==`. Use `freezed` / `equatable` or otherwise
   /// immutable element types so those comparisons see real changes.
   this : super(Queue<E>.of(base)) {
-    if (kFlutterMemoryAllocationsEnabled) {
-      ChangeNotifier.maybeDispatchObjectCreation(this);
-    }
+    ChangeNotifier.maybeDispatchObjectCreation(this);
   }
 
   /// Returns this queue as the listenable value.

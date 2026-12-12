@@ -39,9 +39,7 @@ final class MapNotifier<K, V>([Map<K, V> base = const {}])
   /// `freezed` / `equatable` or otherwise immutable value types for
   /// reliable smart-notification.
   this : super(Map<K, V>.of(base)) {
-    if (kFlutterMemoryAllocationsEnabled) {
-      ChangeNotifier.maybeDispatchObjectCreation(this);
-    }
+    ChangeNotifier.maybeDispatchObjectCreation(this);
   }
 
   /// Returns this map as the listenable value.
