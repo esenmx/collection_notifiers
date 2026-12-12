@@ -6,6 +6,15 @@
 
 - Requires Dart 3.14 (was 3.13) and Flutter 3.50 (was 3.47).
 
+### Fixed
+
+- The docs no longer promise that an error thrown by a listener, such as
+  `dispose()` from a listener, always reaches `FlutterError.onError`. On Flutter
+  3.50 and later, that holds only once a Flutter binding is initialized (a
+  running app, `testWidgets`). Without one (a plain `test()`, code before
+  `runApp`), the error propagates out of the mutation, the remaining listeners
+  are skipped, and in debug builds a later `dispose()` throws `AssertionError`.
+
 ## 4.0.2 - 2026-11-27
 
 ### Changed

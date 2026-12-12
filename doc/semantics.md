@@ -42,9 +42,12 @@ In every build mode:
   `notifyListeners`, `addListener`, and a second `dispose()`, before anything
   changes. Reads and `removeListener` still work.
 - `dispose()` during a notification throws `StateError` and leaves the notifier
-  alive. From a listener, `ChangeNotifier` reports it through
-  `FlutterError.onError`, like anything else a listener throws, so the mutation
-  that notified returns normally.
+  alive. From a listener, it goes wherever anything else a listener throws goes.
+  With a Flutter binding initialized (a running app, `testWidgets`),
+  `ChangeNotifier` reports it through `FlutterError.onError` and the mutation
+  that notified returns normally. Without one (a plain `test()`, code before
+  `runApp`), it propagates out of the mutation, the remaining listeners are
+  skipped, and in debug builds a later `dispose()` throws `AssertionError`.
 - `batch` with an `async` closure or a tear-off typed to return a `Future`
   throws `ArgumentError` without running it — changes made after an `await`
   can't be coalesced.

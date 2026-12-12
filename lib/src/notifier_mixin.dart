@@ -85,9 +85,14 @@ mixin _NotifierMixin on ChangeNotifier {
   }
 
   /// Throws [StateError] during a notification, leaving the notifier alive.
-  /// From a listener, [ChangeNotifier] reports it through
-  /// `FlutterError.onError`, like anything else a listener throws, and the
-  /// mutation that notified returns normally.
+  ///
+  /// From a listener, it goes wherever anything else a listener throws goes.
+  /// With a Flutter binding initialized (a running app, `testWidgets`),
+  /// [ChangeNotifier] reports it through `FlutterError.onError` and the
+  /// mutation that notified returns normally. Without one (a plain `test()`,
+  /// code before `runApp`), it propagates out of the mutation, the remaining
+  /// listeners are skipped, and in debug builds a later [dispose] throws an
+  /// [AssertionError].
   @override
   void dispose() {
     _checkNotDisposed();
