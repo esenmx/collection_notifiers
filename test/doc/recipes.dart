@@ -96,12 +96,3 @@ class const _Batch() extends HookWidget {
     return const SizedBox();
   }
 }
-
-void invert() {
-  // #region invert
-  final selected = SetNotifier<int>();
-  // v1.x — returned whichever of add()/remove() ran
-  // v2.x — true if element was added, false if removed
-  final added = selected.invert(1);
-  // #endregion
-}

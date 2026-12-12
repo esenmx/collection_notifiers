@@ -60,8 +60,7 @@ the tree. `flutter_hooks` provides `HookWidget`; to skip hooks, see
   notified, `batch`, `assignAll`, `sort`/`shuffle`, and `StateError` /
   `ArgumentError` rules.
 - [Recipes and pitfalls](doc/recipes.md) — multi-select `SetNotifier.invert`,
-  `MapNotifier` settings, reorderable todos with `move`, pitfalls table, and 1.x
-  → 2.x migration.
+  `MapNotifier` settings, reorderable todos with `move`, and a pitfalls table.
 
 ## Agent skill
 

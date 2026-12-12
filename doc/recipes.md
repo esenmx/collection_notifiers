@@ -107,14 +107,3 @@ cart.assignAll(['apples', 'pears']);
 | `batch(() async { ... })` | Keep the body synchronous; `await` before or after `batch` |
 | `MapNotifier(SplayTreeMap(...))` expecting sorted keys | The copy is a `LinkedHashMap` (like `Map.of`); sort when reading, or insert in order |
 | `class Todos extends ListNotifier<Todo>` or a fake that `implements` it | The notifiers are `final`: wrap one in your own class, and use a real notifier in tests |
-
-## Migration 1.x → 2.x
-
-**Breaking:** `SetNotifier.invert(e)` return value:
-
-```dart @example /test/doc/recipes.dart#invert
-final selected = SetNotifier<int>();
-// v1.x — returned whichever of add()/remove() ran
-// v2.x — true if element was added, false if removed
-final added = selected.invert(1);
-```
