@@ -8,7 +8,7 @@
      xargs -0 dart format --output=none --set-exit-if-changed
    flutter analyze --fatal-infos --fatal-warnings
    flutter test
-   npx --yes markdownlint-cli2@0.23.3
+   npx --yes markdownlint-cli2@0.25.0
    dart run snippets@^0.9.0 validate
    flutter pub publish --dry-run
    cd example
