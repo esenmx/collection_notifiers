@@ -4,12 +4,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
     labels: [dependencies]
   - package-ecosystem: pub
     directory: /example
     schedule:
       interval: weekly
+    versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
     labels: [dependencies, example]
   - package-ecosystem: github-actions

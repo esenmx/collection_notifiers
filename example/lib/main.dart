@@ -14,10 +14,7 @@ final class const CollectionNotifiersExample({super.key})
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Collection Notifiers Example',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
       home: const _HomePage(),
     );
   }
